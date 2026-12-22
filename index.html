@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My First English Words</title><meta name="description" content="by Kalytka Sofiia"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Nothing+You+Could+Do&family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="css">
+:root{color-scheme:light;--s1:#cfc8ea;--s2:#fbe1dd;--hill:#f2cfd6;--ink:#4a3a58;--paper:#fffdfb;--acc:#9c4a6c;--soft:#f5edf8}
+[data-sky=frost]{--s1:#bfd9ee;--s2:#f1ebf6;--hill:#d2e0ef;--ink:#33475c;--acc:#3f6f93;--soft:#eaf2f9}
+[data-sky=forest]{--s1:#c3e0d3;--s2:#fbf0d9;--hill:#cfe3cb;--ink:#35503f;--acc:#3f7558;--soft:#ecf5ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--s1,#cfc8ea);color:var(--ink,#4a3a58);font:400 18px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"IM Fell English","EB Garamond",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:99px;background:none;text-decoration:none;font-weight:800;line-height:1.2}
+.btn.full{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(16px,3vw);background:#fffaf5;color:var(--ink)}
+.bar p{margin:0;flex:1 1 220px;font-size:15px}
+#world{min-height:100vh;display:flex;color:var(--ink);flex-direction:column;background:linear-gradient(var(--s1),var(--s2) 90%);position:relative;overflow:hidden}
+header{text-align:center;padding:clamp(28px,5vw,60px) 16px 12px;position:relative;z-index:2}
+h1{font-size:clamp(36px,6vw,62px);overflow-wrap:break-word}
+header p{margin:12px auto 0;max-width:52ch;font:400 clamp(19px,2.4vw,24px)/1.3 "IM Fell English","EB Garamond",Georgia,serif;white-space:pre-line}
+.moon{position:absolute;right:9%;top:170px;width:clamp(44px,8vw,96px);aspect-ratio:1;border-radius:50%;box-shadow:inset -14px -8px 0 #fdeccb;background:#fff9ea}
+@media(max-width:760px){.moon{top:-16px;right:-16px;opacity:.8}}
+.fl{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite;pointer-events:none;z-index:3}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:min(62%,640px)}
+#street{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;align-content:end;column-gap:8px;row-gap:40px;width:100%;max-width:1240px;margin:auto auto 0;padding:54px 16px 0}
+.house{position:relative}
+.house svg{display:block;position:relative;overflow:visible}
+.roof{width:110%;margin:0 -5% -3px;height:auto;z-index:1}
+.wall{position:relative;padding:14px 12% 0;display:grid;grid-template-columns:1fr 1fr;gap:46px 14%}
+.house .side{position:absolute;inset:0;width:100%;height:100%}
+.door{grid-column:1/-1;width:132%;margin:0 -16% -1px;height:auto}
+.win{position:relative;width:100%;aspect-ratio:4/5;padding:0;border:5px solid #fff;border-radius:7px 5px 4px 6px;background:#fff;overflow:visible;box-shadow:0 2px 5px #5a3f6a2e}
+.arch .win{border-radius:50% 50% 5px 6px/36% 36% 5px 5px}.soft .win{border-radius:16px 18px 6px 5px}
+.win::after{content:"";position:absolute;inset:auto -9px -12px;height:10px;background:#fff;border-radius:9px 12px 5px 7px/8px 6px 4px 5px;box-shadow:0 2px 2px #5a3f6a24}
+.win.solo{grid-column:1/-1;width:43%;justify-self:center}
+.in{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at 50% 45%,#fff8dc,#ffe3a6)}
+.in::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:17%;background:radial-gradient(circle at 50% 0,var(--sh) 68%,#0000 71%) 0 0/20% 100%;filter:brightness(.95)}
+.in::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#fff,#fff) 50% 0/4px 100% no-repeat,linear-gradient(#fff,#fff) 0 42%/100% 4px no-repeat}
+.sh{position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#fff7 0 2px,#fff0 4px 7px,#5a3f6a1c 9px 10px),var(--sh);transform-origin:left;transition:transform .7s}
+.sh+.sh{inset:0 0 0 50%;transform-origin:right}
+.no{position:absolute;z-index:3;inset:calc(100% + 15px) -10px auto;text-align:center;font:600 clamp(21px,2.2vw,27px)/1 "EB Garamond",Georgia,serif}
+.no b{display:inline-block;font-weight:600;padding:0 3px 2px;background:linear-gradient(#c9922a,#e0b04a 38%,#8f5f0c 62%,#a87416);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 1px 0 #fffc)}
+.ready{box-shadow:0 0 0 2px #dcae4c,0 2px 8px #5a3f6a33}
+.shut .in{filter:saturate(.6) brightness(1.04)}
+.open .sh{transform:scaleX(.42)}
+.win:hover .no b{transform:scale(1.1)}
+footer{position:relative;z-index:2;background:#fff;color:var(--ink);padding:18px 16px 26px;text-align:center}
+footer p{margin:0 auto;max-width:65ch}
+dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:10px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#4a3a5880}
+.ph{aspect-ratio:3/4;background:var(--soft);border-radius:6px;overflow:hidden;align-self:start}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+section{display:flex;gap:clamp(18px,4vw,32px)}section .ph{flex:0 0 38%}section>div:last-child{flex:1}
+.bk{margin:24px 0;padding:22px;background:var(--soft);border-radius:8px}.bk .ph{flex-basis:30%;background:none}
+ul.txt{padding-left:1.1em;white-space:normal}ul.txt li+li{margin-top:9px}li::marker{color:var(--acc)}h3{margin:0;font:400 25px/1.15 "IM Fell English","EB Garamond",Georgia,serif}.yr{margin:6px 0 0;font-size:16px;color:var(--ink);opacity:.85}
+.up{display:grid;grid-template-columns:96px 1fr;gap:16px}form h2{margin-top:8px}
+@media(max-width:560px){section{display:block}section .ph{width:min(100%,260px);margin:0 auto 18px}.bk{padding:18px}}
+.body{padding:22px clamp(18px,5vw,38px) 26px}
+.body h2{font-size:clamp(27px,5vw,38px);overflow-wrap:break-word}
+.date{margin:0 0 6px;color:var(--acc);font-weight:800}
+.txt{white-space:pre-line;overflow-wrap:break-word;margin:12px 0 0;font-size:18px;line-height:1.6;font-weight:400}
+.q{margin:18px 0;padding:16px 18px;background:var(--soft);border-radius:8px}
+.q p{margin:0}.q summary{cursor:pointer;min-height:44px;padding-top:12px;font-weight:800}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:22px}
+dialog.wide{width:min(1200px,calc(100vw - 20px));border:0;border-radius:10px;background:#f7efdc;color:#3b2c25;box-shadow:0 0 0 9px var(--c),0 0 0 11px #c9983b,0 26px 70px #2d1c3a80}
+.view{position:relative}
+.pages{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(90deg,#c9b48c55 0,#fff0 2.2%,#fff0 43%,#8d744c24 48.6%,#6b522f5c 50%,#8d744c24 51.4%,#fff0 57%,#fff0 97.8%,#c9b48c55 100%),#fbf5e6}
+.pg{padding:clamp(26px,3.6vw,46px) clamp(22px,4.2vw,58px) 40px}
+.rh{display:flex;align-items:baseline;gap:12px;margin:0 0 20px;padding-bottom:7px;border-bottom:1px solid #c9983b;font:italic 400 18px/1.2 "IM Fell English","EB Garamond",Georgia,serif;color:#8a5f17}
+.rh b{font:400 42px/.8 "EB Garamond",Georgia,serif;color:#a8741a}
+.view h2{font-size:clamp(36px,4vw,54px);line-height:1}.view h3{font:italic 400 clamp(28px,2.9vw,38px)/1.08 "IM Fell English","EB Garamond",Georgia,serif}
+.view .yr{margin:7px 0 0;font:italic 400 19px/1.3 "EB Garamond",Georgia,serif;color:#76604f;opacity:1}
+.view .txt{margin:16px 0 0;font-size:20px;line-height:1.46;hyphens:manual}
+.pg>p.txt::first-letter{float:left;margin:6px 9px 0 0;font:400 66px/.74 "IM Fell English",Georgia,serif;color:#a8741a}
+.view ul.txt{list-style:none;padding:0}.view ul.txt li{position:relative;padding-left:26px}.view ul.txt li+li{margin-top:11px}
+.view ul.txt li::before{content:"";position:absolute;left:4px;top:.56em;width:8px;height:8px;border:1.5px solid #a8741a;transform:rotate(45deg)}
+.snap{position:relative;float:right;width:43%;margin:2px -6px 14px 24px;padding:9px 9px 26px;background:#fffefa;box-shadow:0 1px 2px #4a35224d,0 10px 22px #4a352233;transform:rotate(2.2deg)}
+.snap::before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:84px;height:25px;margin-left:-42px;background:var(--c);opacity:.72;transform:rotate(-3deg)}
+.snap img{display:block;width:100%;max-height:360px;object-fit:contain}
+.snap.bk2{width:36%;padding:7px;transform:rotate(-1.8deg)}
+.note{clear:both;position:relative;margin-top:30px;padding:18px 22px 20px;background:repeating-linear-gradient(#0000 0 28px,#8fb0c238 28px 29px),#fffdf4;box-shadow:0 1px 2px #4a352240,0 7px 16px #4a352224;transform:rotate(-.5deg)}
+.view h4{margin:0 0 7px;font:400 21px/1.35 "Nothing You Could Do","IM Fell English",cursive;color:#9c4a6c}
+.note p{margin:0;font:italic 400 19px/29px "EB Garamond",Georgia,serif}
+.works{clear:both;margin-top:26px;padding-top:16px;border-top:3px double #c9983b}
+.works p{margin:0;font:italic 400 19px/1.5 "EB Garamond",Georgia,serif}
+.x{position:sticky;z-index:4;top:12px;float:right;width:46px;height:46px;margin:12px 12px -58px 0;border:1px solid #8f6319;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe9b4,#d6a541 60%,#b17d22);color:#3f2a06;font:400 27px/1 Georgia,serif;box-shadow:0 2px 6px #4a352255}
+.gold{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:50px;max-width:100%;padding:8px 30px;border:1px solid #8f6319;border-radius:3px;background:linear-gradient(100deg,#d9ab48,#f6e0a0 32%,#ddb257 60%,#c28f30);box-shadow:inset 0 0 0 3px #f4dc9a,inset 0 0 0 4px #a5762199,0 3px 7px #4a352240;color:#3f2a06;font:400 20px/1.1 "IM Fell English","EB Garamond",Georgia,serif;text-decoration:none}
+.gold::before,.gold::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#8f6319;box-shadow:inset 1px 1px 1px #fff6}
+.gold::before{left:11px}.gold::after{right:11px}
+.gold:hover{filter:brightness(1.06)}.gold small{font:italic 400 15px/1 "EB Garamond",Georgia,serif}
+.foot{position:sticky;z-index:3;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,34px);background:var(--c);border-top:2px solid #c9983b}
+.view .q{background:#fffdf4}
+@media(max-width:820px){.pages{grid-template-columns:minmax(0,1fr);background:#fbf5e6}.pg+.pg{border-top:3px double #c9983b}.x{margin-bottom:-58px}.rh{padding-right:54px}}
+@media(max-width:560px){.snap{width:46%;margin-left:16px}.gold{padding:8px 22px;font-size:17px}.gold small{display:none}.view .txt{font-size:19px}}
+.bar,form,label,.body .btn{font-family:system-ui,sans-serif}.bar,form{font-size:16px}
+form{display:grid;gap:16px}
+label{display:grid;gap:5px;font-weight:700}
+input:not([type=file]),textarea,select{width:100%;min-height:44px;padding:9px 12px;border:2px solid #b3a6c0;border-radius:8px;background:#fff;font-weight:600;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+input[type=file]{width:100%;min-height:44px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+#toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 6px 24px #4a3a5855}
+@media(max-width:900px){#street{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}}
+@media(max-width:520px){#street{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fl{display:none}}
+.rd{text-align:center}.tiles{display:flex;justify-content:center;gap:clamp(8px,1.6vw,16px);margin:22px 0 8px}
+.lt{display:grid;place-items:center;width:clamp(62px,8.5vw,100px);aspect-ratio:1;border-radius:16px;background:#fffefa;border:2px solid #c9983b;box-shadow:0 4px 0 #c9983b66;font:700 clamp(44px,6vw,72px)/1 Andika,"Comic Sans MS",sans-serif;color:#3b2c25;animation:pop .45s backwards}
+.lt.v{background:var(--c);color:#7a2140}
+.view h2.word{margin:22px 0 4px;font:700 clamp(76px,11vw,140px)/1 Andika,"Comic Sans MS",sans-serif;letter-spacing:.05em;color:#3b2c25;animation:pop .5s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.75)}}
+.say{margin-top:16px}.pc{text-align:center}
+.snap.big{float:none;width:min(100%,380px);margin:16px auto 22px}.snap.big img{max-height:330px}
+.empty{display:grid;place-items:center;width:min(100%,340px);aspect-ratio:4/3;margin:16px auto 22px;border:3px dashed #c9983b99;border-radius:16px;font:400 32px/1 "Nothing You Could Do",cursive;color:#a8741a}
+.tr summary{display:inline-block;padding:8px 22px;border:2px solid #c9983b;border-radius:999px;cursor:pointer;list-style:none;font:600 19px/1.2 "EB Garamond",Georgia,serif;color:#8a5f17}.tr summary::-webkit-details-marker{display:none}
+.tr p{margin:14px 0 0;font:700 30px/1.2 Andika,sans-serif;color:#7a2140}
+@media (prefers-reduced-motion:reduce){.lt,.view h2.word{animation:none}}
+.snap.big svg{display:block;width:100%;height:auto}.ph svg{width:100%;height:100%}
+.pad{width:min(100%,420px);margin:16px auto 14px}.pad canvas{display:block;width:100%;aspect-ratio:4/3;background:#fffefa;border:3px dashed #c9983b99;border-radius:16px;touch-action:none;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:10px}.dot{width:34px;height:34px;border-radius:50%;border:3px solid #fffefa;box-shadow:0 0 0 2px #c9983b66;cursor:pointer;padding:0}.dot.on{box-shadow:0 0 0 3px #4a3426;transform:scale(1.12)}.clr{margin-left:6px}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px}.acts .tr{flex-basis:100%}[hidden]{display:none!important}
+
+:root,[data-sky]{--s1:#9fdcff;--s2:#fff4c2;--hill:#9fe07f;--ink:#26346b;--acc:#e5534b;--soft:#eef8ff}
+body,.btn,input,select{font-family:Fredoka,"Andika",sans-serif}
+h1{font:700 clamp(38px,6.4vw,70px)/1.05 Fredoka,sans-serif;background:linear-gradient(90deg,#e53935,#ff8f00,#f2b705,#2e9e44,#1e78d6,#8e3ec7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #fff)}
+#sub{font-family:Fredoka,sans-serif;font-weight:500}
+.no b{background:none;color:#fff;font:700 clamp(22px,2.4vw,30px)/1 Fredoka,sans-serif;-webkit-text-stroke:5px #26346b;paint-order:stroke fill;filter:none}
+.win{border-color:#fff;box-shadow:0 3px 0 #26346b33}
+.kid .rh,.kid .rh b{font-family:Fredoka,sans-serif;font-style:normal;color:#26346b}.kid .rh{font-size:22px;font-weight:600;border-color:var(--c)}.kid .rh b{font-size:38px;color:var(--c);-webkit-text-stroke:1.5px #26346b}
+.gold{border:0;border-radius:999px;background:linear-gradient(#ffe27a,#ffc93c);box-shadow:0 4px 0 #e0a100,0 6px 12px #26346b33;color:#4a3000;font:600 20px/1.1 Fredoka,sans-serif}.gold::before,.gold::after{display:none}.gold small{font:500 15px Fredoka,sans-serif}
+.view.kid h2.word{margin:26px 0 10px;font:700 clamp(34px,calc(min(44vw,520px)*1.2/var(--l)),150px)/1.1 Fredoka,Andika,sans-serif;letter-spacing:.02em;color:#26346b;white-space:nowrap;animation:pop .6s .15s backwards}
+.blob{width:110px;height:70px;margin:4px auto 10px;border-radius:46% 54% 50% 50%/60% 52% 48% 40%;box-shadow:inset 0 -6px 0 #0002}
+.kid .say{min-height:64px;padding:10px 34px;font-size:26px;margin:8px 0 18px}
+.kid .tr summary{font-family:Fredoka,sans-serif;font-weight:500;border-color:#7cc4ff;color:#1e5aa8}.kid .tr p{font-family:Fredoka,sans-serif}
+.kid .pad canvas{border:4px dashed var(--c);border-radius:22px}
+.kid .dot{width:40px;height:40px}
+
+:root,[data-sky]{--s1:#34398a;--s2:#f3d9ef;--hill:#f4f8ff;--ink:#26346b}
+body{background:radial-gradient(1.6px 1.6px at 12% 14%,#fff,#0000),radial-gradient(1.2px 1.2px at 28% 32%,#fffc,#0000),radial-gradient(2px 2px at 44% 9%,#fff,#0000),radial-gradient(1.3px 1.3px at 63% 26%,#fffd,#0000),radial-gradient(1.8px 1.8px at 78% 12%,#fff,#0000),radial-gradient(1.2px 1.2px at 90% 36%,#fffc,#0000),radial-gradient(1.5px 1.5px at 6% 42%,#fffb,#0000),radial-gradient(1.4px 1.4px at 54% 44%,#fffa,#0000),linear-gradient(#232766 0%,#3d3a92 38%,#8c74c9 68%,#f0c9e6 92%,#fde6f1) fixed;background-color:#2b2f77}
+.hills path:first-child{fill:#cfdcfb;opacity:1}.hills g{fill:#6f78c9;opacity:.9}
+h1{filter:drop-shadow(0 0 14px #ffffff55) drop-shadow(0 2px 0 #fff)}
+#sub{color:#fff;text-shadow:0 1px 6px #0006}#foot{color:#fff}
+.moon{background:#fffbe8;box-shadow:inset -14px -8px 0 #f7e7b0,0 0 40px 12px #fff6c766}
+#snow{opacity:1}
+</style></head><body><div id="shell">
+<div class="bar" id="bar" hidden="">
+<p id="hint">Натисніть на будь-яке вікно, щоб змінити його вміст.</p>
+<button class="btn" id="mode">Переглянути</button>
+<button class="btn" id="set">Налаштування</button>
+<button class="btn full" id="save">Зберегти календар</button>
+</div>
+<div id="world">
+<div class="moon"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tl" width="20" height="13" patternUnits="userSpaceOnUse"><path d="M0 1Q10 17 20 1M-10 8Q0 23 10 8M10 8Q20 23 30 8" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.6"></path></pattern></defs></svg>
+<svg class="hills" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 190C120 120 260 130 380 190C520 250 640 110 800 120C960 130 1060 220 1200 160V600H0Z" fill="var(--hill)" opacity=".55"></path><g fill="var(--s1)" opacity=".75"><path d="M92 196Q100 150 122 108Q146 152 152 198Q122 208 92 196Z"></path><path d="M158 190Q166 158 180 128Q198 160 204 192Q180 200 158 190Z"></path><path d="M668 176Q678 128 698 88Q722 132 730 172Q698 186 668 176Z"></path><path d="M738 164Q746 136 760 106Q776 138 782 162Q760 172 738 164Z"></path><path d="M1040 218Q1050 172 1070 134Q1092 176 1100 216Q1070 228 1040 218Z"></path></g><path d="M0 290C180 200 340 260 520 270C700 280 860 190 1200 280V600H0Z" fill="var(--hill)"></path></svg><div id="snow"></div>
+<header><h1 id="title"></h1><p id="sub"></p></header>
+<div id="street"></div>
+</div>
+<footer><p id="foot"></p></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden=""></div>
+</div><script type="application/json" id="data">{"id":"fmxyifsug","title":"My First English Words","sub":"by Kalytka Sofiia","foot":"","start":"2026-12-01","n":24,"v":2,"lock":false,"sky":"","days":[{"t":"apple","y":"яблуко","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"cat","y":"кіт","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"red","y":"червоний","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"lion","y":"лев","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"banana","y":"банан","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"dog","y":"собака","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"yellow","y":"жовтий","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"tiger","y":"тигр","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"pear","y":"груша","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"sheep","y":"вівця","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"green","y":"зелений","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"giraffe","y":"жирафа","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"grapes","y":"виноград","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"pig","y":"свиня","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"blue","y":"синій","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"elephant","y":"слон","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"orange","y":"апельсин","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"cow","y":"корова","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"monkey","y":"мавпа","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"fox","y":"лисиця","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"watermelon","y":"кавун","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"snow","y":"сніг","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"snowflake","y":"сніжинка","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"snowman","y":"сніговик","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""},{"t":"","y":"","x":"","img":"","b":"","bx":"","c":"","r":"","img2":"","q":"","a":"","link":"","lt":""}]}</script><script id="code">
+{
+const $=i=>document.getElementById(i), shell=$('shell').innerHTML, css=$('css').textContent, code=$('code').textContent;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const E={t:'',y:'',x:'',img:'',b:'',bx:'',c:'',r:'',img2:'',q:'',a:'',link:'',lt:''};
+const S=[{"t": "apple", "y": "яблуко"}, {"t": "cat", "y": "кіт"}, {"t": "red", "y": "червоний"}, {"t": "lion", "y": "лев"}, {"t": "banana", "y": "банан"}, {"t": "dog", "y": "собака"}, {"t": "yellow", "y": "жовтий"}, {"t": "tiger", "y": "тигр"}, {"t": "pear", "y": "груша"}, {"t": "sheep", "y": "вівця"}, {"t": "green", "y": "зелений"}, {"t": "giraffe", "y": "жирафа"}, {"t": "grapes", "y": "виноград"}, {"t": "pig", "y": "свиня"}, {"t": "blue", "y": "синій"}, {"t": "elephant", "y": "слон"}, {"t": "orange", "y": "апельсин"}, {"t": "cow", "y": "корова"}, {"t": "monkey", "y": "мавпа"}, {"t": "fox", "y": "лисиця"}, {"t": "watermelon", "y": "кавун"}, {"t": "snow", "y": "сніг"}, {"t": "snowflake", "y": "сніжинка"}, {"t": "snowman", "y": "сніговик"}],COL={"red": "#e53935", "yellow": "#f2b705", "green": "#2e9e44", "blue": "#1e78d6", "purple": "#8e3ec7"};
+const sample=()=>({id:'f'+Date.now().toString(36),title:'My First English Words',sub:'by Kalytka Sofiia',foot:'',start:'2026-12-01',n:24,v:2,lock:false,sky:'',days:Array.from({length:31},(_,i)=>({...E,...(S[i]||{})}))});
+const baked=JSON.parse($('data').textContent), author=!baked;
+let D=baked||sample(), edit=author, opened=new Set(), cur=0;
+const PICS={},art=(d,w)=>pic(d.img,w)||((PICS[(w||'').toLowerCase()]||'').replace('<svg ','<svg role="img" aria-label="'+esc(w)+'" ')),
+fix=d=>{if(!(d.v>=2)&&d.days){const m={};d.days.forEach(x=>{if(x&&x.t)m[x.t.trim().toLowerCase()]=x});d={...d,v:2,n:+d.n==27?24:d.n,days:[...S.map(x=>m[x.t]||{}),...d.days.slice(27)]}}const b=sample(),o={...b,...d};o.n=Math.min(31,Math.max(1,+o.n||31));o.days=b.days.map((e,i)=>({...E,...(d.days?.[i]||{})}));if(!/^\d{4}-\d\d-\d\d$/.test(o.start))o.start=b.start;return o};
+const okImg=s=>/^data:image\/(jpeg|png|webp|gif);base64,[\w+/=]+$/.test(s||'')?s:'';
+const date=i=>{const[y,m,d]=D.start.split('-').map(Number);return new Date(y,m-1,d+i)};
+const fmt=i=>date(i).toLocaleDateString(edit?'uk-UA':'en-GB',{day:'numeric',month:'long'});
+const free=i=>!D.lock||date(i)<=new Date();
+// сховище браузера
+const idb=()=>new Promise((y,n)=>{const r=indexedDB.open('advent-little',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const put=async()=>{if(!author)return;try{const b=await idb();b.transaction('k','readwrite').objectStore('k').put(JSON.stringify(D),'m')}catch{}};
+const get=async(k='m')=>{try{const b=await idb();return await new Promise(y=>{const r=b.transaction('k').objectStore('k').get(k);r.onsuccess=()=>y(r.result);r.onerror=()=>y()})}catch{}};
+let tm;const keep=()=>{clearTimeout(tm);tm=setTimeout(put,300)};
+const loadO=()=>{opened=new Set();try{localStorage.removeItem('adv-'+D.id)}catch{}};
+const saveO=()=>{};
+let tt;const toast=s=>{const t=$('toast');($('dlg').open?$('dlg'):document.body).append(t);t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const W=['#ff8a80','#ffb74d','#ffe066','#ff9fcf','#7cc4ff','#c7a2ff'],H=['#ffe066','#7cc4ff','#ff8a80','#c7a2ff','#ff9fcf','#ffb74d'],P31=[6,4,8,6,4,3],P24=[4,3,6,4,4,3];
+const tile=(p,c)=>`<path d="${p}" fill="${c}"/><path d="${p}" fill="url(#tl)"/>`,snow=p=>`<path d="${p}" fill="#fff"/><path d="${p}" fill="none" stroke="#8a78a8" stroke-opacity=".14" stroke-width="2"/>`,
+chim=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M6-14Q-6-26 8-36T4-60" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/><path d="M-9 62L-8 2Q4-3 16 1L18 62Z" fill="#e5b3a6"/><path d="M-5 16h8M6 26h8M-5 37h7" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/><path d="M-13 5Q-14-6-3-8Q5-13 12-8Q22-7 21 4Q14 9 8 4Q0 10-13 5Z" fill="#fff"/></g>`,
+eye=(x,y)=>`<path d="M${x-15} ${y+15}V${y-2}Q${x} ${y-24} ${x+15} ${y-2}V${y+15}Z" fill="#ffe9b8" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M${x} ${y-12}V${y+15}M${x-14} ${y+2}H${x+14}" stroke="#fff" stroke-width="3"/>`;
+const bell=(p,y)=>`<path d="${p}V134H12Z" fill="var(--w)"/><path d="${p}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>${eye(110,y)}<path d="M60 ${y+32}q8 9 16 0q8 9 16 0q8 9 18 0q8 9 18 0q8 9 16 0q8 9 16 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/>`;
+const roofs=[
+chim(166,46)+tile('M8 132C40 100 78 60 104 14Q111 4 118 14C140 58 178 98 214 132Z','#d9a3b0')+snow('M5 129C38 98 74 58 102 12Q110 0 119 12C146 58 182 98 217 129Q210 140 200 131Q194 120 186 125Q178 131 169 117Q160 103 152 108Q144 111 136 92Q126 70 111 48Q96 72 87 92Q80 109 70 106Q60 103 52 118Q44 133 36 125Q28 118 21 131Q13 140 5 129Z')+eye(111,106),
+bell('M12 108C10 88 36 94 41 74C46 52 59 58 67 43C79 20 92 16 110 11C129 15 142 21 153 44C162 58 175 53 180 75C186 93 210 88 208 108',78),
+chim(56,10)+tile('M12 133C21 96 28 62 44 40C62 29 90 35 110 32C136 29 160 30 177 40C192 62 199 96 208 133Z','#b3a6d6')+snow('M28 68C33 48 37 35 48 29C80 16 142 17 173 29C185 38 190 50 194 70Q187 79 178 67Q170 58 162 69Q152 83 142 68Q132 55 122 66Q110 80 98 64Q88 53 78 66Q68 81 58 66Q48 55 42 69Q33 79 28 68Z')+eye(110,108)+snow('M86 100Q90 78 110 76Q131 78 134 100Q126 104 122 95Q110 84 98 95Q93 104 86 100Z'),
+chim(150,12)+tile('M3 127C14 70 50 27 110 25C170 27 206 70 217 127Q190 140 160 130Q110 119 60 130Q30 140 3 127Z','#e6b6a0')+snow('M22 86C38 46 70 20 110 18C152 20 184 46 198 86Q190 97 178 83Q167 71 156 83Q146 94 134 79Q122 66 110 79Q98 94 86 79Q74 66 64 81Q54 94 43 83Q32 74 22 86Z')+eye(110,108),
+bell('M12 100C12 80 32 86 36 66Q39 43 62 49Q69 17 110 9Q152 16 158 49Q181 43 184 66C189 86 209 80 208 100',74),
+chim(170,52)+tile('M8 132C50 108 74 70 92 26Q100 4 132 11C121 18 124 31 131 45C147 84 177 112 214 132Z','#a9c6b4')+snow('M5 129C48 106 72 68 90 24Q100 0 136 9Q122 18 129 35C147 82 181 108 217 129Q206 140 196 127Q186 118 176 125Q166 122 156 105Q144 93 134 76Q124 59 112 60Q100 66 92 84Q82 105 70 102Q58 104 50 118Q40 131 30 125Q15 140 5 129Z')+eye(108,108)];
+const sides=['M1 0C3 22 0 48 2 70Q3 88 1 100H99C97 82 100 60 98 40Q97 18 99 0Z','M1 0C-1 30 3 52 1 100H99C101 66 97 40 99 0Z','M1 0C4 34 1 66 3 100H98C96 70 99 30 99 0Z'];
+const bricks=k=>Array.from({length:9},(_,i)=>{const x=[5,88,48,4,90,50,7,86,46][(i+k)%9],y=7+i*10.4;return`<path d="M${x} ${y}h5M${x+2.5} ${y+1.5}h5" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}).join('');
+const door=k=>{const L=['#c98a9c','#8fb3a8','#a596c9','#d49a86','#8ea8cf','#b58bbd'][k%6],x=k%2?84:116;return`<svg class="door" viewBox="0 0 220 104" aria-hidden="true"><path d="M${x-25} 96V46Q${x} 8 ${x+25} 46V96Z" fill="#fff"/><path d="M${x-19} 96V48Q${x} 17 ${x+19} 48V96Z" fill="${L}"/><path d="M${x-7} 92V36M${x+7} 92V36" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><circle cx="${x}" cy="52" r="9" fill="none" stroke="#7fae8f" stroke-width="5.5"/><path d="M${x-5} 61l5 3 5-3-1 7-4-2-4 2z" fill="#e88f9d"/><circle cx="${x+13}" cy="72" r="2.4" fill="#e5bd62"/><path d="M${x+36} 50v-8q0-5 6-5" fill="none" stroke="#8b7a9c" stroke-width="2.5"/><circle cx="${x+36}" cy="57" r="12" fill="#ffe9a8" opacity=".55"/><path d="M${x+31} 50h10l2 13h-14z" fill="#ffdf8e" stroke="#8b7a9c" stroke-width="1.8" stroke-linejoin="round"/>${(k%2?[170,192]:[34,56]).map((b,i)=>`<path d="M${b-19} 98Q${b-25} 78 ${b-11} 73Q${b-5} 56 ${b+6} 70Q${b+22} 72 ${b+18} 98Z" fill="${i?'#a3cbb0':'#8fbca1'}"/><path d="M${b-17} 79Q${b-11} 60 ${b+1} 61Q${b+15} 64 ${b+18} 78Q${b+9} 83 ${b+3} 75Q${b-6} 84 ${b-17} 79Z" fill="#fff"/>`).join('')}<path d="M-4 105V92Q16 80 46 89Q78 98 112 90Q150 80 180 90Q204 95 224 86V105Z" fill="#fff"/></svg>`};
+const pic=(u,a='')=>okImg(u)?`<img src="${u}" alt="${esc(a)}">`:'';
+function draw(){
+ document.documentElement.dataset.sky=D.sky;
+ $('title').textContent=D.title;$('sub').textContent=D.sub;$('foot').textContent=D.foot;$('sub').hidden=!D.sub;$('foot').hidden=!D.foot;
+ $('bar').hidden=!author;$('mode').textContent=edit?'Переглянути':'Редагувати';
+ $('hint').textContent=edit?'Натисніть на будь-яке вікно, щоб змінити його вміст.':'Так календар бачитимуть гості.';
+ const P=D.n>24?P31:P24;let i=0,h='',k=0;
+ while(i<D.n){const c=Math.min(P[k%6],D.n-i);let w='';
+  for(let j=0;j<c;j++,i++){const o=!edit&&opened.has(i)&&free(i),r=!o&&(edit||free(i));
+   w+=`<button class="win ${o?'open':r?'ready':'shut'} ${c%2&&j==0?'solo':''}" data-i="${i}" aria-label="${edit?'Вікно':'Window'} ${i+1}, ${fmt(i)}${o||r?'':', closed'}"><span class="in"><span class="sh"></span><span class="sh"></span></span><span class="no"><b>${i+1}</b></span></button>`}
+  h+=`<div class="house ${['soft','arch','','arch','soft',''][k%6]}" style="--w:${W[k%6]};--sh:${H[k%6]}"><svg class="roof" viewBox="0 0 220 132" aria-hidden="true">${roofs[k%6]}</svg><div class="wall"><svg class="side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${sides[k%3]}" fill="var(--w)"/>${k%3==1?'':`<path d="M86 0C84 30 88 62 85 100H98Q97 50 99 0Z" fill="#5a3f6a" opacity=".06"/>`}${bricks(k)}</svg>${w}${door(k)}</div></div>`;k++}
+ $('street').innerHTML=h}
+const dlg=h=>{const d=$('dlg');document.body.append($('toast'));d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0};
+function show(i){cur=i;const d=D.days[i],w=(d.t||'').trim(),near=s=>{for(let j=i+s;j>=0&&j<D.n;j+=s)if(free(j))return j;return -1},p=near(-1),n=near(1),
+ hs=document.querySelector(`.win[data-i="${i}"]`)?.closest('.house'),im=art(d,w);
+ $('dlg').style.setProperty('--c',hs?.style.getPropertyValue('--sh')||'#eebcd6');
+ const col=COL[w.toLowerCase()],L=Math.max(3,w.length);if(col)ink=col;
+ dlg(`<div class="view kid"><button class="x" data-x aria-label="Close">×</button><div class="pages">
+<div class="pg rd"><p class="rh"><b>${i+1}</b> Listen and say!</p><h2 class="word" style="--l:${L}${col?`;color:${col}`:''}">${esc(w||'?')}</h2>${col?`<div class="blob" style="background:${col}"></div>`:''}${w&&'speechSynthesis' in window?`<button class="gold say" data-say aria-label="Listen"><span aria-hidden="true">🔊</span> Listen</button>`:''}${d.y?`<details class="tr"><summary>Translation</summary><p>${esc(d.y)}</p></details>`:''}</div>
+<div class="pg pc"><p class="rh">${col?`Draw something ${esc(w)}!`:'Draw it!'}</p>${im?`<div class="snap big">${im}</div>`:''}<div class="pad"${im?' hidden':''}><canvas width="640" height="480" aria-label="Drawing area"></canvas><div class="tools">${['#e53935','#ff8f00','#f2b705','#2e9e44','#1e78d6','#8e3ec7','#ff6fae','#5b4636'].map((c,k)=>`<button class="dot" data-col="${c}" style="background:${c}" aria-label="Colour ${k+1}"></button>`).join('')}<button class="gold clr" data-clr>Clear</button></div></div>${im?'<div class="acts"><button class="gold" data-draw>Draw it!</button></div>':''}</div></div>
+<div class="foot">${p>=0?`<button class="gold" data-go="${p}"><small>back to</small>Window ${p+1}</button>`:'<span></span>'}${n>=0?`<button class="gold" data-go="${n}"><small>turn to</small>Window ${n+1}</button>`:'<button class="gold" data-x>Back to the street</button>'}</div></div>`);
+ $('dlg').className='wide';
+ {const h=$('dlg').querySelector('.word');let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>22){f-=3;h.style.fontSize=f+'px'}}pad();if(w)setTimeout(()=>say(w),500);if(!opened.has(i)){opened.add(i);saveO()}draw()}
+let ink='#1e78d6';const say=w=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.7;speechSynthesis.speak(u)}catch{}};function pad(){const c=$('dlg').querySelector('.pad canvas');if(!c)return;const g=c.getContext('2d');g.lineCap=g.lineJoin='round';g.lineWidth=12;let on=0;const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]};
+ c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);on=1;const[x,y]=at(e);g.strokeStyle=ink;g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y);g.stroke()};
+ c.onpointermove=e=>{if(!on)return;const[x,y]=at(e);g.lineTo(x,y);g.stroke()};c.onpointerup=c.onpointercancel=()=>on=0;
+ $('dlg').querySelectorAll('.dot').forEach(b=>b.classList.toggle('on',b.dataset.col==ink))}
+const chk=()=>{};
+function form(i){cur=i;$('dlg').className='';const d=D.days[i];
+ const up=(k,l)=>`<div class="up"><div class="ph" id="pv-${k}">${art(d,d.t)}</div><div><label>${l}<input id="f-${k}" data-f="${k}" type="file" accept="image/*"></label><button type="button" class="btn" data-del="${k}" ${d[k]?'':'hidden'}>Прибрати фото</button></div></div>`,inp=(k,l,p='')=>`<label>${l}<input id="f-${k}" data-k="${k}" placeholder="${p}" value="${esc(d[k])}"></label>`;
+ dlg(`<div class="body"><p class="date">Вікно ${i+1}, ${fmt(i)}</p><form id="f"><h2>Слово</h2>${inp('t','Слово','apple')}${inp('y','Переклад','яблуко')}<h2>Картинка</h2>${up('img','Картинка (необов’язково). Без неї діти малюють самі.')}</form><div class="nav">${i?`<button class="btn" data-go="${i-1}">Попереднє</button>`:''}${i<D.n-1?`<button class="btn" data-go="${i+1}">Наступне</button>`:''}<button class="btn full" data-x>Готово</button></div></div>`);chk()}
+function settings(){$('dlg').className='';
+ dlg(`<div class="body"><h2>Налаштування</h2><form id="f" style="margin-top:18px"><label>Назва<input id="s-t" data-s="title" value="${esc(D.title)}"></label><label>Підзаголовок<input id="s-s" data-s="sub" value="${esc(D.sub)}"></label><label>Напис унизу<input id="s-f" data-s="foot" value="${esc(D.foot)}"></label><div class="two"><label>Перший день<input id="s-d" type="date" data-s="start" value="${D.start}"></label><label>Скільки вікон (1–31)<input id="s-n" type="number" min="1" max="31" data-s="n" value="${D.n}"></label></div><div class="two"><label>Коли відчиняти<select id="s-l" data-s="lock"><option value="1">По одному на день</option><option value="" ${D.lock?'':'selected'}>Усі одразу</option></select></label><label>Колір неба<select id="s-c" data-s="sky"><option value="">Бузковий ранок</option><option value="frost" ${D.sky=='frost'?'selected':''}>Мороз</option><option value="forest" ${D.sky=='forest'?'selected':''}>М’ята</option></select></label></div><label>Продовжити зі збереженого файлу календаря<input id="s-i" type="file" accept=".html,text/html"></label></form><div class="nav"><button class="btn" id="clear">Очистити всі вікна</button><button class="btn" id="old" hidden>Повернути чернетку «Зимова вуличка»</button><button class="btn full" data-x>Готово</button></div></div>`)}
+async function oldDraft(){const o=author&&await get('d');if(o&&$('old')){$('old').hidden=false;$('old').onclick=()=>{D=fix(JSON.parse(o));loadO();put();draw();D2.close()}}}
+async function photo(f){try{const u=URL.createObjectURL(f),im=new Image;im.src=u;await im.decode();const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.8)}catch{toast('Це фото не вдалося відкрити. Спробуйте JPG або PNG.')}}
+const build=()=>`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(D.title)}</title><meta name="description" content="${esc(D.sub||D.title)}"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Nothing+You+Could+Do&family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="css">${css}</style></head><body><div id="shell">${shell}</div><script type="application/json" id="data">${JSON.stringify(D).replace(/</g,'\\u003c')}<\/script><script id="code">${code}<\/script></body></html>`;
+async function save(){const name='index.html',html=build();
+ try{if(window.hostSave){if(!await hostSave(name,html)){toast('Тут завантаження недоступне. Відкрийте сторінку у своєму акаунті.');return}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+  toast('Готово: файл index.html і є ваш календар.')}catch{toast('Файл не збережено. Спробуйте ще раз.')}}
+$('street').onclick=e=>{const b=e.target.closest('.win');if(!b)return;const i=+b.dataset.i;if(edit)form(i);else if(free(i)){b.classList.add('open');show(i)}else toast('This window opens on '+fmt(i)+'.')};
+$('mode').onclick=()=>{edit=!edit;draw()};$('set').onclick=()=>{settings();oldDraft()};$('save').onclick=save;
+const D2=$('dlg');let arm=0;
+D2.onclick=e=>{const t=e.target;{const b=t.closest('[data-draw]'),cl=t.closest('[data-col]');if(b){const p=D2.querySelector('.pad'),sn=D2.querySelector('.snap.big'),o=p.hidden;p.hidden=!o;if(sn)sn.hidden=o;b.textContent=o?'Show the picture':'Draw it!';return}if(cl){ink=cl.dataset.col;D2.querySelectorAll('.dot').forEach(x=>x.classList.toggle('on',x==cl));return}if(t.closest('[data-clr]')){const c=D2.querySelector('.pad canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);return}}if(t.closest('[data-say]')){say(D.days[cur].t);return}if(t==D2||t.closest('[data-x]'))return D2.close();const g=t.closest('[data-go]');if(g)return(edit?form:show)(+g.dataset.go);
+ const del=t.dataset.del;if(del){D.days[cur][del]='';$('f-'+del).value='';t.hidden=true;$('pv-'+del).innerHTML=art(D.days[cur],D.days[cur].t);keep()}
+ if(t.id=='clear'){if(Date.now()-arm>5000){arm=Date.now();t.textContent='Точно очистити?';return}D.days=D.days.map(d=>({...E}));keep();t.textContent='Очищено';arm=0}};
+D2.oninput=e=>{const t=e.target,k=t.dataset.k,s=t.dataset.s;if(k){D.days[cur][k]=t.value;keep();if(k=='t'){chk();if(!D.days[cur].img)$('pv-img').innerHTML=art(D.days[cur],t.value)}}
+ if(s){if(s=='n'){const n=Math.round(+t.value);if(!(n>=1&&n<=31))return;D.n=n}else if(s=='start'){if(!t.value)return;D.start=t.value}else D[s]=s=='lock'?!!t.value:t.value;draw();keep()}};
+D2.onchange=async e=>{const t=e.target,f=t.files?.[0];if(!f)return;
+ const k=t.dataset.f;if(k){const i=cur,u=await photo(f);if(u){D.days[i][k]=u;keep();if(cur==i&&$('pv-'+k)){$('pv-'+k).innerHTML=pic(u);D2.querySelector(`[data-del=${k}]`).hidden=false}}}
+ if(t.id=='s-i'){try{const x=JSON.parse(new DOMParser().parseFromString(await f.text(),'text/html').getElementById('data').textContent);if(!Array.isArray(x.days))throw 0;D=fix(x);loadO();put();draw();D2.close();toast('Календар відкрито, можна редагувати далі.')}catch{toast('У цьому файлі немає календаря.')}}};
+D2.addEventListener('keydown',e=>{if(!D2.classList.contains('wide'))return;const b=[...D2.querySelectorAll('[data-go]')].find(b=>e.key=='ArrowRight'?+b.dataset.go>cur:e.key=='ArrowLeft'?+b.dataset.go<cur:0);if(b){e.preventDefault();show(+b.dataset.go)}});
+D2.addEventListener('submit',e=>e.preventDefault());
+D2.onclose=()=>{document.body.append($('toast'));draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!D2.open)draw()});
+$('snow').innerHTML=Array.from({length:22},(_,i)=>`<i class="fl" style="left:${(i*37)%100}%;animation-duration:${11+i%7*2}s;animation-delay:-${i*1.7}s;scale:${.5+i%4*.25}"></i>`).join('');
+loadO();draw();
+if(author)get().then(s=>{if(s){try{D=fix(JSON.parse(s));loadO();draw()}catch{}}});
+}
+</script></body></html>
